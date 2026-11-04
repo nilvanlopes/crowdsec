@@ -5,6 +5,12 @@ services:
     image: crowdsecurity/crowdsec:latest@sha256:65b74942f7e7ed5c60fde4ac15fc4ba715904c398c8b16dd451f4907d90347d4
     environment:
       COLLECTIONS: "crowdsecurity/linux crowdsecurity/traefik"
+    healthcheck:
+      test: ["CMD", "cscli", "lapi", "status", "--error"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
     volumes:
       - crowdsec-db:/var/lib/crowdsec/data/
       - crowdsec-config:/etc/crowdsec/
